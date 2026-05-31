@@ -1,0 +1,13 @@
+/* SwayNC Colors - Generated with Matugen */
+
+@define-color notification-bg #141318;
+@define-color center-bg alpha(#141318, 0.9);
+@define-color center-notification-bg #201f24;
+
+@define-color text #e6e1e9;
+@define-color text-alt #cac4cf;
+@define-color background #141318;
+@define-color background-alt #141318;
+@define-color hover #2b292f;
+@define-color selected #ccbeff;
+@define-color urgent #ffb4ab;
