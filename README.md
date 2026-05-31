@@ -1,21 +1,61 @@
 # Swaync
 
-Configuration files for swaync. To use copy & paste to your `~/.config`, ***but*** [see the note bellow](#buttons-grid)
+A sleek [swaync](https://github.com/ErikReider/SwayNotificationCenter) configuration with a modern, minimal design, dynamic greeting, and a customizable button grid.
 
+![Screenshot](image.png)
 
-## buttons-grid
+## Features
 
-> [!IMPORTANT]
-> `buttons-grid` module uses four of [my scripts](../../.local/bin/). ***That means you can't really just copy it and it will work out of the box.***
+- **Dynamic Greeting** — A Python daemon (`greeting_daemon.py`) updates the title widget with a time-based greeting (Morning / Afternoon / Chill evening / Night mode) and reloads swaync on the fly.
+- **Matugen Color Scheme** — Auto-generated colors from Material You (`colors/matugen.css`), with a `colors/gruvbox-material.css` fallback.
+- **Media Player (MPRIS)** — Album art, track info, and playback controls inline.
+- **Do Not Disturb** — Quick toggle to silence notifications.
+- **Backlight Slider** — Adjust screen brightness with a slider (`amdgpu_bl1`).
+- **Buttons Grid** — Quick-action toggles for:
+  - Power profile (quiet / balanced)
+  - Caffeine (idle inhibitor)
+  - Microphone toggle
+  - Theme switcher (light / dark)
+  - System monitor (htop)
+  - GTK settings (nwg-look)
+  - Logout menu
+- **Notification Grouping** — Collapsible app groups with batch dismiss.
+- **Inline Replies** — Reply to notifications without leaving the panel.
+- **Keyboard Shortcuts** — Navigate with the keyboard.
+- **Launch Script** — `scripts/launch.sh` restarts both waybar and swaync together.
 
-By default, `config.json` will look to `~/.local/bin/` for these scripts:
+## Usage
 
-- [`powerprofile`](../../.local/bin/powerprofile): Sets quiet / balanced mode.
+Copy or symlink this repo to `~/.config/swaync`, then:
 
-- [`caffeine`](../../.local/bin/caffeine): idle inhibitor
+```bash
+swaync &
+```
 
-- [`mictoggle`](../../.local/bin/mictoggle): toggles microphone state on / off
+For the greeting daemon (recommended):
 
-- [`themesw`](../../.local/bin/themesw): Sets light theme on click
+```bash
+python3 ~/.config/swaync/greeting_daemon.py &
+```
 
-You can replace buttons definitions with some of yours, or copy these scripts into `~/.local/bin/`
+### buttons-grid
+
+The `buttons-grid` widget expects the following helper scripts in `~/.local/bin/`:
+
+| Script | Description |
+|---|---|
+| `powerprofile` | Sets quiet / balanced CPU governor |
+| `caffeine` | Idle inhibitor toggle |
+| `mictoggle` | Microphone mute toggle |
+| `themesw` | Light / dark theme switcher |
+
+You can replace these with your own scripts, or modify `config.json` to point to different commands.
+
+## Color Themes
+
+The active style imports from `colors/matugen.css` by default. To switch back to the gruvbox-material theme, edit `style.css` line 1:
+
+```diff
+-@import "/home/akash/.config/swaync/colors/matugen.css";
++@import "/home/akash/.config/swaync/colors/gruvbox-material.css";
+```
